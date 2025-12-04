@@ -1,9 +1,13 @@
 {
-  "name": "101-app",
+  "name": "todo-app",
   "version": "1.0.0",
   "main": "index.js",
   "license": "MIT",
   "scripts": {
+    
+    
+    
+    "start": "node src/index.js",
     "prettify": "prettier -l --write \"**/*.js\"",
     "test": "jest",
     "dev": "nodemon -L src/index.js"

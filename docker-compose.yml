@@ -1,0 +1,27 @@
+version: "3"
+
+services:
+  app:
+    build: .
+    container_name: todo-app
+    ports:
+      - "3000:3000"
+    restart: always
+    depends_on:
+      - mongodb      # Assure que MongoDB démarre avant l'app
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/todos  # URL de connexion MongoDB
+
+  mongodb:
+    image: mongo:6.0       # image officielle MongoDB
+    container_name: todo-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db  # persistance des données
+    restart: always
+
+volumes:
+  mongo-data:
+
+  
