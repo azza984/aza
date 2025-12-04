@@ -16,8 +16,11 @@ pipeline {
 
         stage('Tests') {
             steps {
-                // Exécute npm test, mais continue même si ça échoue
-                bat 'npm test || echo Tests failed, but continue pipeline'
+                 // Exécute npm test mais continue même si ça échoue
+        bat """
+        npm test
+        if %ERRORLEVEL% NEQ 0 echo Tests failed, but pipeline continues
+        """
             }
         }
 
@@ -28,3 +31,4 @@ pipeline {
         }
     }
 }
+
